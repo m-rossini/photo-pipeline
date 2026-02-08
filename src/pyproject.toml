@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "photo-pipeline"
+version = "0.1.0"
+description = "Google Photos migration pipeline"
+requires-python = ">=3.13"
+
+[project.scripts]
+photo-pipeline = "photo_pipeline.cli:main"
