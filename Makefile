@@ -49,6 +49,7 @@ start-dev:
 		--name $(DEV_CONTAINER) \
 		-v $(DATA_DIR):/data/photo-pipeline:Z \
 		-v $(ROOT_DIR)$(PROJECT_NAME):/app:Z \
+		-h photo-pipeline-dev \
 		-w /app \
 		$(DEV_IMAGE)
 
@@ -56,6 +57,7 @@ start-run:
 	podman run --rm -d \
 		--name $(RUN_CONTAINER) \
 		-v $(DATA_DIR):/data/photo-pipeline:Z \
+		-h photo-pipeline-run \
 		$(RUN_IMAGE)
 
 # =====================================================
@@ -86,3 +88,7 @@ nuke-dev: clean-dev
 
 nuke-run: clean-run
 	-podman rmi $(RUN_IMAGE)
+
+# Run the Google pipeline script
+run-pipeline:
+	bash scripts/run-google-pipeline.sh

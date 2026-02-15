@@ -1,7 +1,7 @@
 # =====================================================
 # Base stage: common for dev & run
 # =====================================================
-FROM python:3.12-slim AS base
+FROM python:3.13-slim AS base
 
 # ----------------------
 # System dependencies
@@ -17,13 +17,11 @@ RUN apt-get update && apt-get install -y \
 # ----------------------
 # Python dependencies
 # ----------------------
-# Google Takeout helper (replace with the actual project you choose)
-RUN pip install --no-cache-dir google-photos-takeout-helper
-
-# ----------------------
-# Common workdir
-# ----------------------
+# Install project dependencies from pyproject.toml
+COPY src/pyproject.toml /app/pyproject.toml
+COPY src/photo_pipeline /app/photo_pipeline
 WORKDIR /app
+RUN pip install --no-cache-dir .
 
 # ----------------------
 # Add project scripts (optional, may bind from host in dev)
@@ -41,6 +39,7 @@ RUN apt-get update && apt-get install -y \
     less \
     htop \
     iputils-ping \
+    make \
     && rm -rf /var/lib/apt/lists/*
 
 # Entrypoint for dev container
