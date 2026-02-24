@@ -23,7 +23,7 @@ shopt -s nullglob
 
 for f in "$SRC_DIR"/*.zip; do
   info "Extracting ZIP: $(basename "$f")"
-  unzip -qn "$f" -d "$OUT_DIR"
+  unzip -qn -X "$f" -d "$OUT_DIR"
 done
 
 for f in "$SRC_DIR"/*.tgz; do

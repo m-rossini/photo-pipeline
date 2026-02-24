@@ -53,12 +53,13 @@ start-dev:
 		-w /app \
 		$(DEV_IMAGE)
 
+#make start-run ARGS="param1 param2"
 start-run:
 	podman run --rm -d \
 		--name $(RUN_CONTAINER) \
 		-v $(DATA_DIR):/data/photo-pipeline:Z \
 		-h photo-pipeline-run \
-		$(RUN_IMAGE)
+		$(RUN_IMAGE) $(ARGS)
 
 # =====================================================
 # STOP CONTAINERS
@@ -91,4 +92,4 @@ nuke-run: clean-run
 
 # Run the Google pipeline script
 run-pipeline:
-	bash scripts/run-google-pipeline.sh
+	bash /app/scripts/run-google-pipeline.sh  /data/photo-pipeline/sources/google/takeout_zips /data/photo-pipeline/sources/google/extracted/ /data/photo-pipeline/work/google/balanced

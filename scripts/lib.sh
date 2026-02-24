@@ -14,7 +14,7 @@ warning() { echo -e "${YELLOW}$*${RESET}"; }
 log_error()   { echo -e "${RED}$*${RESET}" >&2; }
 
 fatal() {
-  error "FATAL: $*"
+  log_error "FATAL: $*"
   exit 1
 }
 

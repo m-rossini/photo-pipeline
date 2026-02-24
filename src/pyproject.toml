@@ -9,4 +9,4 @@ description = "Google Photos migration pipeline"
 requires-python = ">=3.13"
 
 [project.scripts]
-photo-pipeline = "photo_pipeline.cli:main"
+google-photo-balancer = "photo_pipeline.google_photo_balancer:main"

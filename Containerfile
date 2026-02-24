@@ -21,7 +21,8 @@ RUN apt-get update && apt-get install -y \
 COPY src/pyproject.toml /app/pyproject.toml
 COPY src/photo_pipeline /app/photo_pipeline
 WORKDIR /app
-RUN pip install --no-cache-dir .
+RUN pip install --no-cache-dir . && \
+    pip uninstall -y google-photos-takeout-helper
 
 # ----------------------
 # Add project scripts (optional, may bind from host in dev)
